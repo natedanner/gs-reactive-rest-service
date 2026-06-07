@@ -16,8 +16,35 @@ java {
 repositories {
   mavenCentral()
 }
+configurations.all {
+    resolutionStrategy.eachDependency { details ->
+        if (details.requested.group == 'io.netty' && details.requested.name == 'netty-codec-http3') {
+            details.useVersion('4.2.13.Final')
+            details.because('CVE-2026-42582')
+        } else if (details.requested.group == 'io.netty' && details.requested.name == 'netty-codec-dns') {
+            details.useVersion('4.2.13.Final')
+            details.because('CVE-2026-42579')
+        } else if (details.requested.group == 'io.netty' && details.requested.name == 'netty-handler-proxy') {
+            details.useVersion('4.2.13.Final')
+            details.because('CVE-2026-42578')
+        } else if (details.requested.group == 'io.netty' && details.requested.name == 'netty-codec-http') {
+            details.useVersion('4.2.13.Final')
+            details.because('CVE-2026-42584, CVE-2026-42587, CVE-2026-41417, CVE-2026-42580, CVE-2026-42581, CVE-2026-42585')
+        } else if (details.requested.group == 'io.netty' && details.requested.name == 'netty-transport-native-epoll') {
+            details.useVersion('4.2.13.Final')
+            details.because('CVE-2026-42577')
+        } else if (details.requested.group == 'io.netty' && details.requested.name == 'netty-codec-compression') {
+            details.useVersion('4.2.13.Final')
+            details.because('CVE-2026-42583')
+        } else if (details.requested.group == 'io.netty' && details.requested.name == 'netty-codec-http2') {
+            details.useVersion('4.2.13.Final')
+            details.because('CVE-2026-42587')
+        }
+    }
+}
 
 dependencies {
+
   implementation 'org.springframework.boot:spring-boot-starter-webflux'
   implementation 'org.springframework.boot:spring-boot-starter-webclient'
   testImplementation 'org.springframework.boot:spring-boot-starter-test'
